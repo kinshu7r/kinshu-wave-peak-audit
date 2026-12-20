@@ -1,6 +1,5 @@
 from pathlib import Path
 import json
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -40,6 +39,8 @@ with tempfile.TemporaryDirectory() as directory:
         return json.loads(result.stdout)
 
     job = json.loads((ROOT / "example.json").read_text(encoding="utf-8"))
-' + edge_checks.strip('
-') + '
+    (invalid.parent / "broken.wav").write_bytes(b"not a WAV file")
+    job["wav"] = "broken.wav"
+    test_case(job, "invalid WAV")
+
 print("Example, invalid input and edge case passed")
